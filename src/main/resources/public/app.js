@@ -264,7 +264,7 @@ $('deal-form').addEventListener('submit', handle(async () => {
 
 function renderScoreboard(users) {
     $('scores').innerHTML = users.map((u, i) => `
-        <tr${u.username === currentPlayer ? ' style="color:#f5c451"' : ''}>
+        <tr${u.username === currentPlayer ? ' style="font-weight:bold"' : ''}>
             <td>${i + 1}</td>
             <td>${escapeHtml(u.username)}</td>
             <td>${u.elo}</td>
