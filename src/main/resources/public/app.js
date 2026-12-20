@@ -118,7 +118,7 @@ async function loadCollection() {
     $('cards').innerHTML = cards.length
         ? cards.map(c => cardHtml(c,
             'clickable' + (selectedForDeck.has(c.id) ? ' selected' : ''),
-            offered.has(c.id) ? '⇄' : (c.inDeck ? '★' : ''))).join('')
+            offered.has(c.id) ? '⇄' : '')).join('')
         : '<p class="empty">No cards yet, go buy a package in the shop.</p>';
 
     // cards for the trading form: not in deck and not offered already
