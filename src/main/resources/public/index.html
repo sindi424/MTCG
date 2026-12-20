@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monster Trading Cards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Monster Trading Cards</h1>
+    <div class="player-bar">
+        <label>Playing as
+            <select id="player-select"></select>
+        </label>
+        <span id="player-info"></span>
+        <form id="new-player-form">
+            <input id="new-player-name" placeholder="new player name" autocomplete="off">
+            <button type="submit">Add player</button>
+        </form>
+    </div>
+</header>
+
+<nav>
+    <button data-tab="collection" class="active">Collection &amp; Deck</button>
+    <button data-tab="shop">Shop</button>
+    <button data-tab="battle">Battle</button>
+    <button data-tab="trading">Trading</button>
+    <button data-tab="scoreboard">Scoreboard</button>
+</nav>
+
+<div id="message"></div>
+
+<main>
+    <section id="collection" class="tab active">
+        <h2>Your deck</h2>
+        <div id="deck" class="cards"></div>
+
+        <h2>All your cards</h2>
+        <p class="hint">Select 4 cards and save them as your deck. Cards with a ⇄ are offered for trade.</p>
+        <div id="cards" class="cards"></div>
+        <button id="save-deck" disabled>Save deck (0/4)</button>
+    </section>
+
+    <section id="shop" class="tab">
+        <h2>Shop</h2>
+        <p>Packages in the shop: <b id="package-count">0</b> &middot; one package = 5 cards for 5 coins</p>
+        <div class="row">
+            <button id="create-package">Create random package</button>
+            <button id="buy-package" class="primary">Buy package</button>
+        </div>
+        <h3 id="opened-title" hidden>You got:</h3>
+        <div id="opened" class="cards"></div>
+    </section>
+
+    <section id="battle" class="tab">
+        <h2>Battle</h2>
+        <div class="row">
+            <label>Opponent <select id="opponent-select"></select></label>
+            <button id="fight" class="primary">Fight!</button>
+        </div>
+        <div id="battle-result"></div>
+        <h3>Your last battles</h3>
+        <ul id="history"></ul>
+    </section>
+
+    <section id="trading" class="tab">
+        <h2>Trading deals</h2>
+        <table>
+            <thead>
+            <tr><th>Owner</th><th>Card</th><th>Wants</th><th></th></tr>
+            </thead>
+            <tbody id="deals"></tbody>
+        </table>
+
+        <h3>Offer a card</h3>
+        <form id="deal-form" class="row">
+            <select id="deal-card"></select>
+            <select id="deal-type">
+                <option value="monster">wants monster</option>
+                <option value="spell">wants spell</option>
+            </select>
+            <input id="deal-damage" type="number" min="0" value="10" title="minimum damage">
+            <button type="submit">Create deal</button>
+        </form>
+    </section>
+
+    <section id="scoreboard" class="tab">
+        <h2>Scoreboard</h2>
+        <table>
+            <thead>
+            <tr><th>#</th><th>Player</th><th>Elo</th><th>W</th><th>L</th><th>D</th><th>Coins</th></tr>
+            </thead>
+            <tbody id="scores"></tbody>
+        </table>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -12,24 +12,31 @@ public class RequestBuilder {
         Request request = new Request();
         String line = bufferedReader.readLine();
 
-        if (line != null) {
-            String[] splitFirstLine = line.split(" ");
+        if (line == null || line.isBlank()) {
+            return request;
+        }
 
-            request.setMethod(getMethod(splitFirstLine[0]));
-            setPathname(request, splitFirstLine[1]);
+        String[] splitFirstLine = line.split(" ");
+        request.setMethod(getMethod(splitFirstLine[0]));
+        request.setUrlContent(splitFirstLine[1]);
 
+        line = bufferedReader.readLine();
+        while (line != null && !line.isEmpty()) {
+            request.getHeaderMap().ingest(line);
             line = bufferedReader.readLine();
-            while (!line.isEmpty()) {
-                request.getHeaderMap().ingest(line);
-                line = bufferedReader.readLine();
-            }
+        }
 
-            if (request.getHeaderMap().getContentLength() > 0) {
-                char[] charBuffer = new char[request.getHeaderMap().getContentLength()];
-                bufferedReader.read(charBuffer, 0, request.getHeaderMap().getContentLength());
-
-                request.setBody(new String(charBuffer));
+        int contentLength = request.getHeaderMap().getContentLength();
+        if (contentLength > 0) {
+            // read() can return less than asked for, so keep reading until we have everything
+            char[] buffer = new char[contentLength];
+            int read = 0;
+            while (read < contentLength) {
+                int n = bufferedReader.read(buffer, read, contentLength - read);
+                if (n == -1) break;
+                read += n;
             }
+            request.setBody(new String(buffer, 0, read));
         }
 
         return request;
@@ -37,20 +44,5 @@ public class RequestBuilder {
 
     private Method getMethod(String methodString) {
         return Method.valueOf(methodString.toUpperCase(Locale.ROOT));
-    }
-
-    private void setPathname(Request request, String path){
-        Boolean hasParams = path.indexOf("?") != -1;
-
-        if (hasParams) {
-            String[] pathParts =  path.split("\\?");
-            request.setPathname(pathParts[0]);
-            request.setParams(pathParts[1]);
-        }
-        else
-        {
-            request.setPathname(path);
-            request.setParams(null);
-        }
     }
 }

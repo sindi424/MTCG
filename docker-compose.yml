@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: mtcg-db
+    environment:
+      POSTGRES_DB: mtcg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: userdb
+    ports:
+      - "5434:5432"
+    volumes:
+      - mtcg-data:/var/lib/postgresql/data
+
+volumes:
+  mtcg-data:

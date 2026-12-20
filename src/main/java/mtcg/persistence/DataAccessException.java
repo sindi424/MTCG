@@ -1,6 +1,6 @@
-package user.persistance;
+package mtcg.persistence;
 
-public class DataAccessException extends RuntimeException{
+public class DataAccessException extends RuntimeException {
 
     public DataAccessException(String message) {
         super(message);
@@ -8,9 +8,5 @@ public class DataAccessException extends RuntimeException{
 
     public DataAccessException(String message, Throwable cause) {
         super(message, cause);
-    }
-
-    public DataAccessException(Throwable cause) {
-        super(cause);
     }
 }
