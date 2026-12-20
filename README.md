@@ -5,16 +5,19 @@ and a small JavaScript frontend.
 
 ## Running it
 
-You need Java 17+, Maven and Docker.
+You need Java 17+, Maven and a PostgreSQL on `localhost:5434` (user `postgres`, password `userdb`).
+If you don't have one, `docker compose up -d` starts it.
 
 ```bash
-docker compose up -d          # starts postgres on port 5434
 mvn compile exec:java         # starts the server on port 10001
 ```
 
-Then open http://localhost:10001 in the browser. The tables are created automatically on startup.
+Then open http://localhost:10001 in the browser. On the first start the server creates the
+database `mtcg_game` and its tables by itself.
 
-To start over with an empty database: `docker compose down -v`
+Other settings can be passed as env variables: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+To start over with an empty database: `DROP DATABASE mtcg_game;` (it gets created again on the next start)
 
 Tests (battle logic, no database needed): `mvn test`
 

@@ -3,7 +3,7 @@ services:
     image: postgres:16
     container_name: mtcg-db
     environment:
-      POSTGRES_DB: mtcg
+      POSTGRES_DB: mtcg_game
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: userdb
     ports:
