@@ -12,7 +12,6 @@ public enum DatabaseManager {
 
     INSTANCE;
 
-    // can be overridden with env variables
     private final String host = env("DB_HOST", "localhost:5434");
     private final String database = env("DB_NAME", "mtcg_game");
     private final String user = env("DB_USER", "postgres");
@@ -26,7 +25,6 @@ public enum DatabaseManager {
         }
     }
 
-    /** creates the database if needed and runs schema.sql (IF NOT EXISTS, so safe on every start) */
     public void createTables() {
         createDatabaseIfMissing();
 
@@ -43,7 +41,6 @@ public enum DatabaseManager {
     }
 
     private void createDatabaseIfMissing() {
-        // connect to the default "postgres" database to check if ours exists
         try (Connection connection = DriverManager.getConnection("jdbc:postgresql://" + host + "/postgres", user, password);
              Statement statement = connection.createStatement()) {
             boolean exists = statement.executeQuery(

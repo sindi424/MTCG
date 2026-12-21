@@ -3,10 +3,6 @@ package mtcg.model;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-/**
- * Element and type are not stored separately, they come from the name
- * like in the original curl script: "WaterGoblin", "FireSpell", "Dragon", ...
- */
 public class Card {
     @JsonAlias("Id")
     private String id;
@@ -40,7 +36,6 @@ public class Card {
         return getType() == CardType.SPELL;
     }
 
-    /** e.g. is("Goblin") is true for "Goblin", "WaterGoblin" and "FireGoblin" */
     public boolean is(String kind) {
         return name.endsWith(kind);
     }

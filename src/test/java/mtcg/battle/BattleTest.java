@@ -23,12 +23,9 @@ class BattleTest {
 
     @Test
     void elementsCountWhenASpellIsInvolved() {
-        // water is effective against fire
         assertEquals(20, Battle.calculateDamage(card("WaterSpell", 10), card("FireSpell", 10)));
         assertEquals(5, Battle.calculateDamage(card("FireSpell", 10), card("WaterSpell", 10)));
-        // fire vs normal monster
         assertEquals(40, Battle.calculateDamage(card("FireSpell", 20), card("Knight", 50)));
-        // same element, no change
         assertEquals(30, Battle.calculateDamage(card("RegularSpell", 30), card("Ork", 30)));
     }
 
@@ -55,7 +52,6 @@ class BattleTest {
     @Test
     void fireElvesEvadeDragons() {
         assertEquals(0, Battle.calculateDamage(card("Dragon", 100), card("FireElf", 10)));
-        // only fire elves can do that
         assertEquals(100, Battle.calculateDamage(card("Dragon", 100), card("WaterElf", 10)));
     }
 
@@ -68,7 +64,7 @@ class BattleTest {
 
         assertEquals("alice", result.winner());
         assertEquals(4, result.rounds());
-        assertEquals(5, result.log().size()); // 4 rounds + summary line
+        assertEquals(5, result.log().size());
     }
 
     @Test

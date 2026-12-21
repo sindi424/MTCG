@@ -32,7 +32,6 @@ public class UserRepository {
         }
     }
 
-    /** sorted by elo, so this is also the scoreboard */
     public List<User> findAll() {
         try (PreparedStatement statement = unitOfWork.prepareStatement(
                 "SELECT " + COLUMNS + " FROM users ORDER BY elo DESC, wins DESC, username")) {

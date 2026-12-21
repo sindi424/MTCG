@@ -23,7 +23,6 @@ public class PackageController extends AbstractController {
         return switch (request.getMethod()) {
             case GET -> ok(Map.of("available", packageService.availablePackages(), "price", PackageService.PACKAGE_PRICE));
             case POST -> {
-                // body is optional, without one we get a random package
                 Card[] cards = readBody(request, Card[].class);
                 List<Card> created = packageService.createPackage(cards == null ? null : Arrays.asList(cards));
                 yield json(HttpStatus.CREATED, created);

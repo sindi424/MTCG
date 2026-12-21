@@ -48,7 +48,6 @@ public class TradingController extends AbstractController {
     }
 
     private Response trade(Request request, User user, String dealId) {
-        // body is just the card id as a json string, e.g. "845f0dc7-..."
         String cardId = readBody(request, String.class);
         tradingService.trade(user, dealId, cardId);
         return ok(Map.of("message", "Trade done"));

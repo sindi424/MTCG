@@ -17,7 +17,6 @@ public class Router {
         this.serviceRegistry.remove(route);
     }
 
-    // used for everything that isn't an api route (frontend files)
     public void setFallback(RestController fallback) {
         this.fallback = fallback;
     }

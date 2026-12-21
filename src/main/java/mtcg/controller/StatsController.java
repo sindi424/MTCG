@@ -5,7 +5,6 @@ import httpserver.server.Request;
 import httpserver.server.Response;
 import mtcg.service.UserService;
 
-/** /stats for the current user, /scoreboard for everyone */
 public class StatsController extends AbstractController {
 
     private final UserService userService = new UserService();

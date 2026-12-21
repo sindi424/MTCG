@@ -4,10 +4,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-/**
- * One database transaction. If commitTransaction() is not called before close()
- * everything gets rolled back.
- */
 public class UnitOfWork implements AutoCloseable {
 
     private Connection connection;

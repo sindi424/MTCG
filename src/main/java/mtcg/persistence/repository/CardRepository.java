@@ -24,7 +24,6 @@ public class CardRepository {
         return cards.isEmpty() ? Optional.empty() : Optional.of(cards.get(0));
     }
 
-    /** id of the owner or null if the card is still in the shop */
     public Integer findOwnerId(String cardId) {
         try (PreparedStatement statement = unitOfWork.prepareStatement("SELECT owner_id FROM cards WHERE id = ?")) {
             statement.setString(1, cardId);

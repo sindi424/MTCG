@@ -28,7 +28,6 @@ public class RequestBuilder {
 
         int contentLength = request.getHeaderMap().getContentLength();
         if (contentLength > 0) {
-            // read() can return less than asked for, so keep reading until we have everything
             char[] buffer = new char[contentLength];
             int read = 0;
             while (read < contentLength) {

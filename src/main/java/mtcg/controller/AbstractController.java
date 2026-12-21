@@ -23,9 +23,6 @@ public abstract class AbstractController implements RestController {
 
     private final UserService userService = new UserService();
 
-    /**
-     * No login on purpose, the token is just "Bearer username-mtcgToken" like in the curl script.
-     */
     protected User currentUser(Request request) {
         String header = request.getHeaderMap().getHeader(HeaderMap.AUTHORIZATION_HEADER);
         if (header == null || !header.startsWith("Bearer ") || !header.endsWith(TOKEN_SUFFIX)) {
@@ -62,7 +59,6 @@ public abstract class AbstractController implements RestController {
         return json(HttpStatus.OK, body);
     }
 
-    /** the part of the path after the route, e.g. "/tradings/123" -> "123" */
     protected String pathParam(Request request) {
         return request.getPathParts().size() > 1 ? request.getPathParts().get(1) : null;
     }

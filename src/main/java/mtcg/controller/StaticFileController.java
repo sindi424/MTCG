@@ -11,7 +11,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-/** serves the frontend from src/main/resources/public */
 public class StaticFileController implements RestController {
 
     @Override

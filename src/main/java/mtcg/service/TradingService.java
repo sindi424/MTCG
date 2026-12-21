@@ -63,7 +63,6 @@ public class TradingService {
         }
     }
 
-    /** user gives offeredCardId and gets the card from the deal */
     public void trade(User user, String dealId, String offeredCardId) {
         try (UnitOfWork unitOfWork = new UnitOfWork()) {
             TradingRepository tradingRepository = new TradingRepository(unitOfWork);

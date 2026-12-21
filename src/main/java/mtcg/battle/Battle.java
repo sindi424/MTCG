@@ -20,11 +20,9 @@ public class Battle {
         this(player1, deck1, player2, deck2, new Random());
     }
 
-    // random can be passed in so the tests are reproducible
     public Battle(String player1, List<Card> deck1, String player2, List<Card> deck2, Random random) {
         this.player1 = player1;
         this.player2 = player2;
-        // copies, the battle only moves cards around inside the fight
         this.deck1 = new ArrayList<>(deck1);
         this.deck2 = new ArrayList<>(deck2);
         this.random = random;
@@ -70,16 +68,12 @@ public class Battle {
         return new BattleResult(player1, player2, winner, round, log);
     }
 
-    /**
-     * Damage of the attacker when it fights against the defender.
-     * Specialties first, then element effectiveness (only if a spell is involved).
-     */
     public static double calculateDamage(Card attacker, Card defender) {
-        if (attacker.is("Goblin") && defender.is("Dragon")) return 0; // goblins are too afraid of dragons
-        if (attacker.is("Ork") && defender.is("Wizard")) return 0;    // wizards control orks
-        if (attacker.is("Knight") && defender.isSpell() && defender.getElement() == Element.WATER) return 0; // knight drowns
-        if (attacker.isSpell() && defender.is("Kraken")) return 0;    // kraken is immune to spells
-        if (attacker.is("Dragon") && defender.getName().equals("FireElf")) return 0; // fire elves evade dragons
+        if (attacker.is("Goblin") && defender.is("Dragon")) return 0;
+        if (attacker.is("Ork") && defender.is("Wizard")) return 0;
+        if (attacker.is("Knight") && defender.isSpell() && defender.getElement() == Element.WATER) return 0;
+        if (attacker.isSpell() && defender.is("Kraken")) return 0;
+        if (attacker.is("Dragon") && defender.getName().equals("FireElf")) return 0;
 
         double damage = attacker.getDamage();
         if (attacker.isSpell() || defender.isSpell()) {

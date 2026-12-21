@@ -8,7 +8,6 @@ public class HeaderMap {
     public static final String AUTHORIZATION_HEADER = "Authorization";
     public static final String HEADER_NAME_VALUE_SEPARATOR = ":";
 
-    // header names are case insensitive (browsers and curl don't always agree)
     private final Map<String, String> headers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
     public void ingest(String headerLine) {

@@ -1,4 +1,3 @@
-// Simple frontend for the MTCG server, no framework, just fetch + DOM.
 
 let currentPlayer = localStorage.getItem('player');
 let selectedForDeck = new Set();
@@ -36,7 +35,6 @@ function showMessage(text, type = 'info') {
     showMessage.timer = setTimeout(() => box.className = '', 4000);
 }
 
-// wraps a click handler so errors from the server end up in the message box
 function handle(fn) {
     return async (event) => {
         if (event) event.preventDefault();
@@ -63,8 +61,6 @@ function renderCards(container, cards, emptyText) {
         ? cards.map(c => cardHtml(c)).join('')
         : `<p class="empty">${emptyText}</p>`;
 }
-
-/* ---------- players ---------- */
 
 async function loadPlayers() {
     const users = await api('GET', '/users');
@@ -96,8 +92,6 @@ function selectPlayer(name) {
     refresh();
 }
 
-/* ---------- collection & deck ---------- */
-
 async function loadCollection() {
     if (!currentPlayer) {
         renderCards($('deck'), [], 'Add a player to start.');
@@ -121,7 +115,6 @@ async function loadCollection() {
             offered.has(c.id) ? '⇄' : '')).join('')
         : '<p class="empty">No cards yet, go buy a package in the shop.</p>';
 
-    // cards for the trading form: not in deck and not offered already
     const tradeable = cards.filter(c => !c.inDeck && !offered.has(c.id));
     $('deal-card').innerHTML = tradeable.length
         ? tradeable.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.damage})</option>`).join('')
@@ -157,8 +150,6 @@ $('save-deck').addEventListener('click', handle(async () => {
     await loadCollection();
 }));
 
-/* ---------- shop ---------- */
-
 async function loadShop() {
     const info = await api('GET', '/packages');
     $('package-count').textContent = info.available;
@@ -177,8 +168,6 @@ $('buy-package').addEventListener('click', handle(async () => {
     showMessage('Package bought!');
     await Promise.all([loadShop(), loadPlayers(), loadCollection()]);
 }));
-
-/* ---------- battle ---------- */
 
 function battleHtml(battle) {
     const opponent = battle.player1 === currentPlayer ? battle.player2 : battle.player1;
@@ -206,8 +195,6 @@ $('fight').addEventListener('click', handle(async () => {
 
     await Promise.all([loadPlayers(), loadHistory()]);
 }));
-
-/* ---------- trading ---------- */
 
 async function loadDeals() {
     if (!currentPlayer) return;
@@ -260,8 +247,6 @@ $('deal-form').addEventListener('submit', handle(async () => {
     await Promise.all([loadDeals(), loadCollection()]);
 }));
 
-/* ---------- scoreboard ---------- */
-
 function renderScoreboard(users) {
     $('scores').innerHTML = users.map((u, i) => `
         <tr${u.username === currentPlayer ? ' style="font-weight:bold"' : ''}>
@@ -274,8 +259,6 @@ function renderScoreboard(users) {
             <td>${u.coins}</td>
         </tr>`).join('');
 }
-
-/* ---------- setup ---------- */
 
 $('player-select').addEventListener('change', (e) => selectPlayer(e.target.value));
 

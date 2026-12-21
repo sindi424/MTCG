@@ -24,7 +24,6 @@ public class PackageService {
 
     private final Random random = new Random();
 
-    /** creates a package from the given cards, or 5 random cards if none are given */
     public List<Card> createPackage(List<Card> cards) {
         if (cards == null || cards.isEmpty()) {
             cards = randomCards();
@@ -56,7 +55,6 @@ public class PackageService {
 
     public List<Card> buyPackage(User buyer) {
         try (UnitOfWork unitOfWork = new UnitOfWork()) {
-            // read the user again inside the transaction so the coins are up to date
             UserRepository userRepository = new UserRepository(unitOfWork);
             User user = userRepository.findByUsername(buyer.getUsername()).orElseThrow();
             if (user.getCoins() < PACKAGE_PRICE) {
@@ -87,7 +85,7 @@ public class PackageService {
         List<Card> cards = new ArrayList<>();
         for (int i = 0; i < PACKAGE_SIZE; i++) {
             String name = CARD_NAMES[random.nextInt(CARD_NAMES.length)];
-            int damage = 5 * (1 + random.nextInt(12)); // 5, 10, ... 60
+            int damage = 5 * (1 + random.nextInt(12));
             cards.add(new Card(UUID.randomUUID().toString(), name, damage));
         }
         return cards;
